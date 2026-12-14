@@ -68,6 +68,10 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>MRC Barbershop needs camera access to take photos for your profile, work galleries, and complaint reports.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

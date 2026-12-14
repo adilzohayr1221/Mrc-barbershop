@@ -18,7 +18,8 @@ let package = Package(
         .package(name: "CapacitorPushNotifications", path: "../../../node_modules/@capacitor/push-notifications"),
         .package(name: "CapacitorSplashScreen", path: "../../../node_modules/@capacitor/splash-screen"),
         .package(name: "CapacitorStatusBar", path: "../../../node_modules/@capacitor/status-bar"),
-        .package(name: "CapacitorBranchMap", path: "../../../plugins/capacitor-branch-map")
+        .package(name: "CapacitorBranchMap", path: "../../../plugins/capacitor-branch-map"),
+        .package(name: "CapacitorWalletPass", path: "../../../plugins/capacitor-wallet-pass")
     ],
     targets: [
         .target(
@@ -32,7 +33,8 @@ let package = Package(
                 .product(name: "CapacitorPushNotifications", package: "CapacitorPushNotifications"),
                 .product(name: "CapacitorSplashScreen", package: "CapacitorSplashScreen"),
                 .product(name: "CapacitorStatusBar", package: "CapacitorStatusBar"),
-                .product(name: "CapacitorBranchMap", package: "CapacitorBranchMap")
+                .product(name: "CapacitorBranchMap", package: "CapacitorBranchMap"),
+                .product(name: "CapacitorWalletPass", package: "CapacitorWalletPass")
             ]
         )
     ]

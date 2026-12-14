@@ -41,4 +41,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         config.delegateClass = SceneDelegate.self
         return config
     }
+
+    // Native push (Capacitor @capacitor/push-notifications): iOS delivers
+    // the APNs device token (or the registration error) to the app
+    // delegate; the plugin only *observes* these NotificationCenter
+    // posts. Without these two forwards the plugin's register() never
+    // completes and no device token ever reaches the web layer — this
+    // was the missing link that left every 1.2 build (12–16) with zero
+    // registered devices.
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
 }
