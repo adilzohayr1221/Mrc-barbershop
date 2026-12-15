@@ -55,11 +55,11 @@ public class WalletPassPlugin: CAPPlugin, CAPBridgedPlugin {
     // MARK: - Public bridge methods
 
     @objc func canAddPasses(_ call: CAPPluginCall) {
-        call.resolve(["canAdd": PKPassLibrary.canAddPasses()])
+        call.resolve(["canAdd": PKPassLibrary.isPassLibraryAvailable()])
     }
 
     @objc func addPass(_ call: CAPPluginCall) {
-        guard PKPassLibrary.canAddPasses() else {
+        guard PKPassLibrary.isPassLibraryAvailable() else {
             call.reject("Apple Wallet is not available on this device", "WALLET_UNAVAILABLE")
             return
         }
