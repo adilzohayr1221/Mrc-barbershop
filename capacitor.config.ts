@@ -18,7 +18,7 @@ const config: CapacitorConfig = {
     allowNavigation: ['mrc-barbershop-mrc-0043.vercel.app', 'mrc-barbershop.vercel.app'],
   },
   ios: {
-    contentInset: 'automatic',
+    contentInset: 'never',
   },
   android: {
     allowMixedContent: false,
